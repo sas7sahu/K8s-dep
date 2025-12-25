@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: guessmynum-service
+  labels:
+    app: myapp
+spec:
+  selector:
+    app: myapp
+  type: NodePort
+  ports:
+    - protocol: TCP
+      port: 80          
+      targetPort: 9001    
+      nodePort: 30001     

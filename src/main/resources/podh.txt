@@ -1,0 +1,70 @@
+Name:             guessmynum-deployment-67dbf9b5cf-8srdc
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Fri, 17 Oct 2025 19:53:55 +0000
+Labels:           app=guessmynum
+                  pod-template-hash=67dbf9b5cf
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.15
+IPs:
+  IP:           10.244.0.15
+Controlled By:  ReplicaSet/guessmynum-deployment-67dbf9b5cf
+Containers:
+  guessmynum:
+    Container ID:   docker://265258a928969d0116d87e7e7d9a04654bc835d7d14e22055a5ad085318001b2
+    Image:          myapp:v1
+    Image ID:       docker://sha256:e2f8931080109f867bc713d0c6ab02316c448f71d2da762fe6cad773667f0ff5
+    Port:           9001/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    143
+      Started:      Fri, 17 Oct 2025 20:09:08 +0000
+      Finished:     Fri, 17 Oct 2025 20:09:47 +0000
+    Ready:          False
+    Restart Count:  9
+    Limits:
+      cpu:     250m
+      memory:  256Mi
+    Requests:
+      cpu:        100m
+      memory:     128Mi
+    Liveness:     http-get http://:9001/ delay=10s timeout=1s period=10s #success=1 #failure=3
+    Readiness:    http-get http://:9001/ delay=5s timeout=1s period=5s #success=1 #failure=3
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-ws9wf (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-ws9wf:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                   From               Message
+  ----     ------     ----                  ----               -------
+  Normal   Scheduled  17m                   default-scheduler  Successfully assigned default/guessmynum-deployment-67dbf9b5cf-8srdc to minikube
+  Warning  Unhealthy  15m (x19 over 17m)    kubelet            Readiness probe failed: Get "http://10.244.0.15:9001/": dial tcp 10.244.0.15:9001: connect: connection refused
+  Normal   Started    14m (x6 over 17m)     kubelet            Started container guessmynum
+  Normal   Created    11m (x7 over 17m)     kubelet            Created container: guessmynum
+  Warning  BackOff    7m2s (x28 over 13m)   kubelet            Back-off restarting failed container guessmynum in pod guessmynum-deployment-67dbf9b5cf-8srdc_default(30c5c481-f09b-4530-9d49-5da0a30d0029)
+  Normal   Pulled     2m51s (x9 over 17m)   kubelet            Container image "myapp:v1" already present on machine
+  Warning  Unhealthy  2m15s (x27 over 17m)  kubelet            Liveness probe failed: Get "http://10.244.0.15:9001/": dial tcp 10.244.0.15:9001: connect: connection refused
+  Normal   Killing    2m15s (x9 over 16m)   kubelet            Container guessmynum failed liveness probe, will be restarted

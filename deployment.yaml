@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ name: appdep
+ labels:
+    app: myapp
+
+spec:
+  replicas: 1
+  selector:
+   matchLabels:
+    app: myapp
+  template:
+   metadata:
+    labels:
+     app: myapp
+   spec:
+    containers:
+     - name: app
+       image: myapp:v2
+       ports:
+        - containerPort: 9001
+       volumeMounts:
+         - name: log-volume
+           mountPath: /logs
+       livenessProbe:
+         httpGet:
+           path: /game
+           port: 9001
+         timeoutSeconds: 5
+         initialDelaySeconds: 5
+         periodSeconds: 5
+       readinessProbe:
+         httpGet:
+           path: /game
+           port: 9001
+         timeoutSeconds: 5
+         initialDelaySeconds: 10
+         periodSeconds: 5
+       startupProbe:
+         httpGet:
+           path: /game
+           port: 9001
+         timeoutSeconds: 5
+         failureThreshold: 60
+         periodSeconds: 5
+       resources:
+         requests:
+           cpu: "100m"
+           memory: "100Mi"
+         limits:
+           cpu: "500m"
+           memory: "500Mi"
+    volumes:
+      - name: log-volume
+        persistentVolumeClaim:
+          claimName: myapp-pvc
+
