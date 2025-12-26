@@ -4,7 +4,7 @@ node{
     stage("checkout"){
         git branch: 'main',
         credentialsId: 'sas',
-        url: 'https://github.com/saswat7sahu/GuessNumber.git'
+        url: 'https://github.com/sas7sahu/K8s-dep.git'
     }
     stage("build"){
         sh 'mvn clean package -DskipTests'
@@ -15,6 +15,5 @@ node{
     stage("run container"){
         sh "docker rm -f ${IMAGE_NAME}-container || true"
         // Run new container
-        sh "docker run -d -p 9001:9001 --name ${IMAGE_NAME}-container ${IMAGE_NAME}:${IMAGE_TAG}"
     }
 }
